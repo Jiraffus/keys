@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#211d1b">
+    <meta name="description" content="Клавиатурный тренажёр на русском и английском. Уроки, тексты и спринт.">
+    <title>Пальцы помнят — клавиатурный тренажёр</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./src/style.css">
+    <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="header-actions">
+          <div class="segmented" role="group" aria-label="Язык упражнений">
+            <button type="button" data-language="ru" aria-pressed="true" aria-label="Русский">РУ</button>
+            <button type="button" data-language="en" aria-pressed="false" aria-label="Английский">EN</button>
+          </div>
+          <button type="button" class="progress-button" id="open-progress"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> Прогресс</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell workout">
+      <div class="workout-top">
+        <div class="hero">
+          <div class="scene" id="scene" aria-hidden="true"></div>
+          <h1>Пальцы <span>помнят</span></h1>
+        </div>
+
+        <nav class="modes" aria-label="Режим тренировки">
+          <button type="button" data-mode="lesson" aria-pressed="false"><span class="mode-icon" aria-hidden="true">▤</span><span><strong>Уроки</strong><small>Постепенно, ряд за рядом</small></span><i></i></button>
+          <button type="button" data-mode="text" aria-pressed="true"><span class="mode-icon" aria-hidden="true">≋</span><span><strong>Тексты</strong><small>Фразы и пунктуация</small></span><i></i></button>
+          <button type="button" data-mode="sprint" aria-pressed="false"><span class="mode-icon" aria-hidden="true">◴</span><span><strong>Спринт</strong><small>30 секунд на скорость</small></span><i></i></button>
+        </nav>
+
+        <div class="workout-head">
+          <div>
+            <div class="eyebrow" id="exercise-label"></div>
+            <h2 id="exercise-name"></h2>
+          </div>
+          <div id="exercise-controls" class="exercise-controls">
+            <button type="button" id="previous" class="icon-button" aria-label="Предыдущий урок">‹</button>
+            <select id="lesson-picker" aria-label="Выбрать урок"></select>
+            <button type="button" id="next" class="icon-button" aria-label="Следующий урок">›</button>
+          </div>
+          <button type="button" id="change-text" class="secondary-button" hidden>Другой текст <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+
+      <section class="typing-panel" id="typing-panel" aria-labelledby="exercise-name">
+        <div class="meter" id="meter" role="progressbar" aria-label="Ход упражнения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+        <p class="sr-only" id="typing-description"></p>
+        <textarea id="typing-input" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Поле тренировки" aria-describedby="typing-description typing-hint"></textarea>
+        <div id="exercise-text" class="exercise-text" aria-hidden="true"></div>
+      </section>
+
+      <div class="workout-bottom">
+        <div class="workout-footer">
+          <div class="hint"><span id="hint-dot" aria-hidden="true"></span><p id="typing-hint" aria-live="polite"></p></div>
+          <div class="typing-actions">
+            <label class="correction-toggle"><input id="repair-errors" type="checkbox" checked> Исправлять ошибки</label>
+            <button class="restart" id="restart" type="button"><span aria-hidden="true">↻</span> Заново <kbd>Esc</kbd></button>
+          </div>
+        </div>
+        <p class="text-source" id="text-source" hidden></p>
+        <div id="result" class="result" hidden aria-live="polite">
+          <div><strong id="result-title"></strong><p id="result-detail"></p></div>
+          <button type="button" id="continue" class="primary-button"></button>
+        </div>
+        <div class="metrics" aria-label="Текущая статистика">
+          <div><small>СКОРОСТЬ</small><strong id="speed">0</strong><span> зн/мин</span></div>
+          <div><small>ТОЧНОСТЬ</small><strong id="accuracy">—</strong><span id="percent"></span></div>
+          <div><small>ОШИБКИ</small><strong id="errors">0</strong></div>
+          <div><small>ВРЕМЯ</small><strong id="time">0:00</strong></div>
+        </div>
+      </div>
+    </main>
+    <footer class="shell site-footer"><span>Прогресс хранится в этом браузере</span></footer>
+
+    <dialog id="progress-dialog" aria-labelledby="progress-title">
+      <div class="dialog-head"><div><div class="eyebrow" id="progress-language"></div><h2 id="progress-title">Твой прогресс</h2></div><form method="dialog"><button class="icon-button" aria-label="Закрыть">×</button></form></div>
+      <div class="metrics progress-metrics" id="progress-metrics"></div>
+      <h3>Уроки</h3>
+      <ol class="progress-lessons" id="progress-lessons"></ol>
+      <h3>Последние тренировки</h3>
+      <div id="recent-results"></div>
+    </dialog>
+  </body>
+</html>

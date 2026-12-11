@@ -1,0 +1,71 @@
+export const sprintDuration = 30_000;
+
+export class Session {
+  constructor(text, mode, repairErrors = true) {
+    this.text = text;
+    this.mode = mode;
+    this.repairErrors = repairErrors;
+    this.position = 0;
+    this.mistakes = new Set();
+    this.correct = 0;
+    this.errors = 0;
+    this.started = null;
+    this.ended = null;
+  }
+
+  elapsed(now) {
+    return this.started === null ? 0 : (this.ended ?? now) - this.started;
+  }
+
+  expire(now) {
+    if (this.mode !== 'sprint' || this.ended !== null || this.elapsed(now) < sprintDuration) return false;
+    this.ended = this.started + sprintDuration;
+    return true;
+  }
+
+  get textComplete() {
+    return this.position === this.text.length && this.mistakes.size === 0;
+  }
+
+  type(character, now) {
+    if (this.ended !== null) return 'finished';
+    if (this.expire(now)) return 'finished';
+    if (this.position === this.text.length) return 'blocked';
+    this.started ??= now;
+    if (character !== this.text[this.position]) {
+      this.errors++;
+      if (this.repairErrors) {
+        this.mistakes.add(this.position);
+        this.position++;
+      }
+      return 'error';
+    }
+    this.correct++;
+    this.position++;
+    if (this.textComplete && this.mode !== 'sprint') this.ended = now;
+    return 'correct';
+  }
+
+  erase() {
+    if (!this.repairErrors || this.ended !== null || this.position === 0) return false;
+    this.position--;
+    if (!this.mistakes.delete(this.position)) this.correct--;
+    return true;
+  }
+
+  replaceText(text) {
+    this.text = text;
+    this.position = 0;
+  }
+
+  stats(now) {
+    const elapsed = this.elapsed(now);
+    const attempts = this.correct + this.errors;
+    return {
+      speed: elapsed >= 1000 ? Math.round(this.correct * 60_000 / elapsed) : 0,
+      accuracy: attempts ? Math.round(this.correct / attempts * 100) : null,
+      errors: this.errors,
+      elapsed,
+    };
+  }
+}
