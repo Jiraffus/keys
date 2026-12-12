@@ -67,9 +67,10 @@ function timeLabel(seconds) {
 }
 
 function updateMetrics(now = performance.now()) {
-  const { speed, accuracy, errors, elapsed } = session?.stats(now)
-    ?? { speed: 0, accuracy: null, errors: 0, elapsed: 0 };
+  const { speed, wordsPerMinute, accuracy, errors, elapsed } = session?.stats(now)
+    ?? { speed: 0, wordsPerMinute: 0, accuracy: null, errors: 0, elapsed: 0 };
   byId('speed').textContent = speed;
+  byId('words-per-minute').textContent = wordsPerMinute;
   byId('accuracy').textContent = accuracy ?? '—';
   byId('percent').textContent = accuracy === null ? '' : '%';
   byId('errors').textContent = errors;

@@ -61,8 +61,10 @@ export class Session {
   stats(now) {
     const elapsed = this.elapsed(now);
     const attempts = this.correct + this.errors;
+    const charactersPerMinute = elapsed >= 1000 ? this.correct * 60_000 / elapsed : 0;
     return {
-      speed: elapsed >= 1000 ? Math.round(this.correct * 60_000 / elapsed) : 0,
+      speed: Math.round(charactersPerMinute),
+      wordsPerMinute: Math.round(charactersPerMinute / 5),
       accuracy: attempts ? Math.round(this.correct / attempts * 100) : null,
       errors: this.errors,
       elapsed,
