@@ -1,6 +1,6 @@
 const endpoint = 'https://api.tatoeba.org/v1/sentences';
 const languageCodes = { ru: 'rus', en: 'eng' };
-const sentenceCount = 3;
+const sentenceCount = 5;
 const typeable = {
   ru: /^[а-яё0-9 .,!?:;"()№%+=*-]+$/iu,
   en: /^[a-z0-9 .,!?;:'"()#%+=*&/@$-]+$/iu,
@@ -22,7 +22,7 @@ export async function nextTatoebaRound(language, previousSentences, signal) {
   const seen = new Set(previousSentences);
   const sentences = [];
 
-  for (let attempt = 0; attempt < 2 && sentences.length < 2; attempt++) {
+  for (let attempt = 0; attempt < 2 && sentences.length < sentenceCount; attempt++) {
     const response = await fetch(url, { cache: 'no-store', signal: requestSignal });
     if (!response.ok) throw new Error(`Tatoeba HTTP ${response.status}`);
     const payload = await response.json();
@@ -39,6 +39,6 @@ export async function nextTatoebaRound(language, previousSentences, signal) {
       if (sentences.length === sentenceCount) break;
     }
   }
-  if (sentences.length < 2) throw new Error('Too few typeable Tatoeba sentences');
+  if (sentences.length < sentenceCount) throw new Error('Too few typeable Tatoeba sentences');
   return { text: sentences.map(({ text }) => text).join(' '), sentences };
 }
